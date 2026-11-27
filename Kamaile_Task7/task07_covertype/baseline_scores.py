@@ -3,6 +3,7 @@ import numpy as np
 from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import f1_score
 
 X_train = pd.read_csv("train.X", sep=r"\s+", header=None).values
@@ -14,13 +15,13 @@ baselines = {
    "majority": DummyClassifier(strategy="most_frequent"),
    "logistic": LogisticRegression(max_iter=1000),
     "forest":   RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=471),
+    "hist-gradient-boost": HistGradientBoostingClassifier()
 }
 
 for name, clf in baselines.items():
     clf.fit(X_train, y_train)
     f1 = f1_score(y_dev, clf.predict(X_dev), average="macro")
     print(f"{name:10s} dev F1 = {f1:.3f}")
-    print(f1_score(y_dev, f1, average=None))
     
     
     
