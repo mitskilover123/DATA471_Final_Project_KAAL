@@ -1,27 +1,37 @@
 import pandas as pd
 import numpy as np
 import argparse
+import pickle
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score
 
+def feature_engineer():
+    ...
+
 def predict(dev_x, model, path):
     
-    model = np.load(model)
+    dev_x = pd.read_csv(path, sep=r"\s+", header=None).values
+    
+    model = pickle.load(model)
+    
+    predictions = model.predict(feature_engineer(dev_x))
+    np.save(path, predictions, fmt="%d")
     
     
-def train(trainx, trainy, devx, devy, model_file, ):
+def train(trainx, trainy, devx, devy, model_file):
     
-    X_train = pd.read_csv("train.X", sep=r"\s+", header=None).values
-    X_dev   = pd.read_csv("dev.X",   sep=r"\s+", header=None).values
-    y_train = np.loadtxt("train.CT", dtype=int)
-    y_dev   = np.loadtxt("dev.CT",   dtype=int)
+    X_train = pd.read_csv(trainx, sep=r"\s+", header=None).values
+    X_dev   = pd.read_csv(devx,   sep=r"\s+", header=None).values
+    y_train = np.loadtxt(trainy, dtype=int)
+    y_dev   = np.loadtxt(devy,   dtype=int)
         
     #best baseline dev
-    model = RandomForestClassifier(
-        n_estimators=100, max_depth=10,
-        min_samples_leaf=1, random_state=471)
+    model = RandomForestClassifier(n_estimators=100, max_depth=10, min_samples_leaf=1, random_state=471)
     
     model.fit(X_train, y_train)
+    
+    predict = model.predict(X_dev)
+    print("dev macro-F1: ", round(f1_score(y_dev, predict, average="macro")))
 
 
 
@@ -43,12 +53,6 @@ def main():
     
     parser.add_argument('--model', default='model.npz', help='Path to model file to be written (train) or read (predict), default "model.npz".')
     parser.add_argument('--preds', help='Path to write predictions npy file (predict).')
-    parser.add_argument('--lr', type=float, help='Learning rate for gradient descent')
-    parser.add_argument('--max-steps', default=5000, type=int, help='Max MB-SGD, default 5000.') 
-    parser.add_argument('--mb', default=32, type=int, help='Minibatch size, default 32.')
-    parser.add_argument('--patience', default=10, type=int, help='Early stopping patience in number of dev evals without improvement, default 10.')
-    parser.add_argument('--dev_freq', type=int, default=500, help='Evaluate on the dev set every this number of gradient steps, default 500.')
-    
     
     #allows access to the value or file given a specific argument
     args = parser.parse_args()
@@ -57,7 +61,6 @@ def main():
         predict(args.devx, args.model, args.preds)
         
     if args.train:
-        
-        train(args.trainx, args.trainy, args.devx, args.devy, args.model, args.lr, args.max_steps, args.mb, args.patience, args.dev_freq, args.verbose, args.L, args.activation, args.C)
+        train(args.trainx, args.trainy, args.devx, args.devy, args.model)
         
 main()
