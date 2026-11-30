@@ -1,0 +1,5 @@
+0 AnnualCrop
+1 PermanentCrop
+2 HerbaceousVegetation
+3 Highway
+4 River
