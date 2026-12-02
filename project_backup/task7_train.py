@@ -24,29 +24,8 @@ def predict(x, model, path):
         model = pickle.load(f)
     
     predictions = model.predict(x)
-    np.save(path, predictions, fmt="%d")
+    np.savetxt(path, predictions, fmt="%d")
     
-    
-#too large to save file...
-# # best baseline score - randomforestclassification
-# def train_forest(trainx, trainy, devx, devy, model_file):
-    
-#     X_train = feature_engineer(pd.read_csv(trainx, sep=r"\s+", header=None).values)
-#     X_dev   = feature_engineer(pd.read_csv(devx,   sep=r"\s+", header=None).values)
-#     y_train = np.loadtxt(trainy, dtype=int)
-#     y_dev   = np.loadtxt(devy,   dtype=int)
-
-#     #best model! dev score = 0.9434 (0.0064 above reference dev)
-#     final_model = RandomForestClassifier(n_estimators=300, max_features=None, max_depth=30, min_samples_leaf=1, criterion='log_loss')
-    
-#     final_model.fit(X_train, y_train)
-    
-#     predict = final_model.predict(X_dev)
-#     print("dev macro-F1: ", round(f1_score(y_dev, predict, average="macro"), 4))
-    
-#     with open(model_file, "wb") as f:
-#         pickle.dump(final_model, f)
-        
         
 def train(trainx, trainy, devx, devy, model_file):
     X_train = feature_engineer(pd.read_csv(trainx, sep=r"\s+", header=None).values)
@@ -54,21 +33,10 @@ def train(trainx, trainy, devx, devy, model_file):
     y_train = np.loadtxt(trainy, dtype=int)
     y_dev   = np.loadtxt(devy,   dtype=int)
 
-    #best model! dev score = 0.9434 (0.0064 above reference dev)
+    #best model! 
     model = HistGradientBoostingClassifier(max_iter=1000, learning_rate=0.05, max_leaf_nodes=200, min_samples_leaf=10, l2_regularization=0.5, early_stopping=True)
     
-    # param_grid = {
-    # 'max_iter': [500, 1000, 1500, 2000],
-    # 'max_leaf_nodes': [100, 200, 300],
-    # 'min_samples_leaf': [5, 10, 15, 20],
-    # 'l2_regularization': [0, 0.01, 0.05, 0.1]
-    # }       
-    
-    # random_search = RandomizedSearchCV(model, param_grid, cv=2, scoring='f1_macro', n_jobs=1)
-    
     model.fit(X_train, y_train)
-    
-    # print("Best parameters found: ", random_search.best_params_)
     
     predict = model.predict(X_dev)
     print("dev macro-F1: ", round(f1_score(y_dev, predict, average="macro"), 4))

@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import argparse
-import pickle
+import gzip, pickle
 from sklearn.model_selection import RandomizedSearchCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -20,7 +20,8 @@ def predict(x, model, path):
     
     x = feature_engineer(pd.read_csv(x, sep=r"\s+", header=None).values)
     
-    with open(model, "rb") as f:
+    #compressed file open
+    with gzip.open("final_model.pkl.gz", "rb") as f:
         model = pickle.load(f)
     
     predictions = model.predict(x)
@@ -41,7 +42,7 @@ def train(trainx, trainy, devx, devy, model_file):
     predict = model.predict(X_dev)
     print("dev macro-F1: ", round(f1_score(y_dev, predict, average="macro"), 4))
     
-    with open(model_file, "wb") as f:
+    with gzip.open("final_model.pkl.gz", "wb", compresslevel=9) as f:
         pickle.dump(model, f)
         
 
