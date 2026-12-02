@@ -22,7 +22,6 @@ baselines = {
     #"mlp classifier": MLPClassifier()
     #"sgdclass": SGDClassifier(),
    # "linearSVC": LinearSVC()
-   
     
 }
 
