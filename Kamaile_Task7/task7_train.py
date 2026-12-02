@@ -11,7 +11,6 @@ def feature_engineer(x):
     #try interaction terms
     soil_x_wilderness = (x[:, 10:14].argmax(axis=1)) * (x[:, 14:54].argmax(axis=1))
     
-   
     #add new interaction feature column to og data
     return np.column_stack([x, soil_x_wilderness])
 
@@ -25,32 +24,26 @@ def predict(x, model, path):
         model = pickle.load(f)
     
     predictions = model.predict(x)
-    np.save(path, predictions, fmt="%d")
-
+    np.savetxt(path, predictions, fmt="%d")
     
-    
-    
-# best baseline score - randomforestclassification
+        
 def train(trainx, trainy, devx, devy, model_file):
-    
     X_train = feature_engineer(pd.read_csv(trainx, sep=r"\s+", header=None).values)
     X_dev   = feature_engineer(pd.read_csv(devx,   sep=r"\s+", header=None).values)
     y_train = np.loadtxt(trainy, dtype=int)
     y_dev   = np.loadtxt(devy,   dtype=int)
 
-    #best model! dev score = 0.9434 (0.0064 above reference dev)
-    final_model = RandomForestClassifier(n_estimators=300, max_features=None, max_depth=30, min_samples_leaf=1, criterion='log_loss')
+    #best model! 
+    model = HistGradientBoostingClassifier(max_iter=1000, learning_rate=0.05, max_leaf_nodes=200, min_samples_leaf=10, l2_regularization=0.5, early_stopping=True)
     
-    final_model.fit(X_train, y_train)
+    model.fit(X_train, y_train)
     
-    predict = final_model.predict(X_dev)
+    predict = model.predict(X_dev)
     print("dev macro-F1: ", round(f1_score(y_dev, predict, average="macro"), 4))
     
     with open(model_file, "wb") as f:
-        pickle.dump(final_model, f)
+        pickle.dump(model, f)
         
-
-
 
 def main():
     # create command line arguments
