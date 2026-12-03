@@ -2,8 +2,6 @@ import pandas as pd
 import numpy as np
 import argparse
 import gzip, pickle
-from sklearn.model_selection import RandomizedSearchCV
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import f1_score
 
@@ -33,7 +31,7 @@ def train(trainx, trainy, devx, devy, model_file):
     X_dev   = feature_engineer(pd.read_csv(devx,   sep=r"\s+", header=None).values)
     y_train = np.loadtxt(trainy, dtype=int)
     y_dev   = np.loadtxt(devy,   dtype=int)
-
+    
     #best model! 
     model = HistGradientBoostingClassifier(max_iter=1000, learning_rate=0.05, max_leaf_nodes=200, min_samples_leaf=10, l2_regularization=0.5, early_stopping=True)
     
