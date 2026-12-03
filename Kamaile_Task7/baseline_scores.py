@@ -4,6 +4,9 @@ from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.linear_model import SGDClassifier
+from sklearn.svm import LinearSVC
 from sklearn.metrics import f1_score
 
 X_train = pd.read_csv("train.X", sep=r"\s+", header=None).values
@@ -12,10 +15,14 @@ y_train = np.loadtxt("train.CT", dtype=int)
 y_dev   = np.loadtxt("dev.CT",   dtype=int)
 
 baselines = {
-   "majority": DummyClassifier(strategy="most_frequent"),
-   "logistic": LogisticRegression(max_iter=1000),
-    "forest":   RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=471),
-    "hist-gradient-boost": HistGradientBoostingClassifier()
+   #"majority": DummyClassifier(),
+   #"logistic": LogisticRegression(),
+   #"forest":   RandomForestClassifier(),
+   # "hist-gradient-boost": HistGradientBoostingClassifier(),
+    #"mlp classifier": MLPClassifier()
+    #"sgdclass": SGDClassifier(),
+   # "linearSVC": LinearSVC()
+    
 }
 
 for name, clf in baselines.items():
