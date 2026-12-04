@@ -15,13 +15,13 @@ y_train = np.loadtxt("train.CT", dtype=int)
 y_dev   = np.loadtxt("dev.CT",   dtype=int)
 
 baselines = {
-   #"majority": DummyClassifier(),
-   #"logistic": LogisticRegression(),
-   #"forest":   RandomForestClassifier(),
-   # "hist-gradient-boost": HistGradientBoostingClassifier(),
-    #"mlp classifier": MLPClassifier()
-    #"sgdclass": SGDClassifier(),
-   # "linearSVC": LinearSVC()
+   "majority": DummyClassifier(),
+   "logistic": LogisticRegression(),
+   "forest":   RandomForestClassifier(),
+   "hist-gradient-boost": HistGradientBoostingClassifier(),
+   "mlp classifier": MLPClassifier(),
+   "sgdclass": SGDClassifier(),
+   "linearSVC": LinearSVC()
     
 }
 

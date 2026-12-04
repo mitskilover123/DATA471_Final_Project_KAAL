@@ -30,7 +30,7 @@ def train(trainx, trainy, devx, devy, model_file):
 
  
     #add scaling 
-    model = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(100,), learning_rate='adaptive', max_iter=200))
+    model = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(300,), learning_rate='adaptive', max_iter=200, random_state=471))
     
     model.fit(X_train, y_train)
 

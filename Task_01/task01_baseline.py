@@ -21,13 +21,13 @@ X_train_s = scaler.transform(X_train)
 X_dev_s   = scaler.transform(X_dev)
 
 baselines = {
-    "majority": DummyClassifier(),
-    "logistic": LogisticRegression(),
-    "forest":   RandomForestClassifier(),
-    "hist-gradient-boost": HistGradientBoostingClassifier(),
-    "mlp classifier": MLPClassifier(),
-    "sgdclass": SGDClassifier(), 
-    "linearSVC": LinearSVC()
+    "majority": DummyClassifier(random_state=471),
+    "logistic": LogisticRegression(random_state=471),
+    "forest":   RandomForestClassifier(random_state=471),
+    "hist-gradient-boost": HistGradientBoostingClassifier(random_state=471),
+    "mlp classifier": MLPClassifier(random_state=471),
+    "sgdclass": SGDClassifier(random_state=471), 
+    "linearSVC": LinearSVC(random_state=471)
     
 }
 

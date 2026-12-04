@@ -33,7 +33,7 @@ def train(trainx, trainy, devx, devy, model_file):
     y_dev   = np.loadtxt(devy,   dtype=int)
     
     #best model! 
-    model = HistGradientBoostingClassifier(max_iter=1000, learning_rate=0.05, max_leaf_nodes=200, min_samples_leaf=10, l2_regularization=0.5, early_stopping=True)
+    model = HistGradientBoostingClassifier(max_iter=1000, learning_rate=0.05, max_leaf_nodes=200, min_samples_leaf=10, l2_regularization=0.5, early_stopping=True, random_state=471)
     
     model.fit(X_train, y_train)
     
