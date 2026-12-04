@@ -27,7 +27,7 @@ def train(trainx, trainy, devx, devy):
     y_train = np.loadtxt(trainy, dtype=int)
     y_dev   = np.loadtxt(devy,   dtype=int)
     
-    #best model! 0.9478
+    #best model!
     model = make_pipeline(StandardScaler(), HistGradientBoostingClassifier(max_iter=1000, learning_rate=0.05, max_leaf_nodes=200, l2_regularization=0.5, random_state=471))
     
     model.fit(X_train, y_train)
