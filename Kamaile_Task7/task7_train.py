@@ -9,12 +9,12 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 
 #predict and save as .CT
-def predict(x, model, path):
+def predict(x, model_file, path):
     
     x = pd.read_csv(x, sep=r"\s+", header=None).values
     
     #compressed file open
-    with gzip.open("final_model.pkl.gz", "rb") as f:
+    with gzip.open(model_file, "rb") as f:
         model = pickle.load(f)
     
     predictions = model.predict(x)
