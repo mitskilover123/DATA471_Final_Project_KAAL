@@ -7,27 +7,32 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.linear_model import SGDClassifier
 from sklearn.svm import LinearSVC
+from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import f1_score
 
-X_train = pd.read_csv("train.X", sep=r"\s+", header=None).values
-X_dev   = pd.read_csv("dev.X",   sep=r"\s+", header=None).values
-y_train = np.loadtxt("train.CT", dtype=int)
-y_dev   = np.loadtxt("dev.CT",   dtype=int)
+X_train = pd.read_csv("/Users/kamailecorrea/Desktop/DATA471/final_project/task07_covertype/train.X", sep=r"\s+", header=None).values
+X_dev   = pd.read_csv("/Users/kamailecorrea/Desktop/DATA471/final_project/task07_covertype/dev.X",   sep=r"\s+", header=None).values
+y_train = np.loadtxt("/Users/kamailecorrea/Desktop/DATA471/final_project/task07_covertype/train.CT", dtype=int)
+y_dev   = np.loadtxt("/Users/kamailecorrea/Desktop/DATA471/final_project/task07_covertype/dev.CT",   dtype=int)
+
+scaler = StandardScaler().fit(X_train)
+X_train_s = scaler.transform(X_train)
+X_dev_s   = scaler.transform(X_dev)
 
 baselines = {
-   "majority": DummyClassifier(),
-   "logistic": LogisticRegression(),
-   "forest":   RandomForestClassifier(),
-   "hist-gradient-boost": HistGradientBoostingClassifier(),
-   "mlp classifier": MLPClassifier(),
-   "sgdclass": SGDClassifier(),
-   "linearSVC": LinearSVC()
+   "majority": DummyClassifier(random_state=471),
+   "logistic": LogisticRegression(random_state=471),
+   "forest":   RandomForestClassifier(random_state=471),
+   "hist-gradient-boost": HistGradientBoostingClassifier(random_state=471),
+   "mlp classifier": MLPClassifier(random_state=471),
+   "sgdclass": SGDClassifier(random_state=471),
+   "linearSVC": LinearSVC(random_state=471)
     
 }
 
 for name, clf in baselines.items():
-    clf.fit(X_train, y_train)
-    f1 = f1_score(y_dev, clf.predict(X_dev), average="macro")
+    clf.fit(X_train_s, y_train)
+    f1 = f1_score(y_dev, clf.predict(X_dev_s), average="macro")
     print(f"{name:10s} dev F1 = {f1:.3f}")
     
     
