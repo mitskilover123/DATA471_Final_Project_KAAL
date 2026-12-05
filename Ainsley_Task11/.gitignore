@@ -1,0 +1,7 @@
+data/
+.venv/
+*.X
+*.RT
+*.txt
+!requirements.txt
+__pycache__/
