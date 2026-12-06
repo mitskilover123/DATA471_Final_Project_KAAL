@@ -1,0 +1,22 @@
+model,param,outliers_removed,dev
+baseline,-,False,1.3444677980849016
+ridge,alpha=0.1,True,1.0798114224697715
+ridge,alpha=1,True,1.0737246361839003
+ridge,alpha=10,True,1.0653368215652812
+ridge,alpha=100,True,1.050774441273814
+random_forest,min_leaf=1,True,1.0091168615156336
+random_forest,min_leaf=3,True,0.9996780089701025
+random_forest,min_leaf=10,True,0.9941179324631507
+hist_gb,"lr=0.03,leaves=7",False,0.9474487003157605
+hist_gb,"lr=0.03,leaves=7",True,0.92663876201136
+hist_gb,"lr=0.03,leaves=15",False,0.9798882707630969
+hist_gb,"lr=0.03,leaves=15",True,0.9765837265732475
+hist_gb,"lr=0.03,leaves=31",False,0.9953080469270482
+hist_gb,"lr=0.03,leaves=31",True,0.9899902107769853
+hist_gb,"lr=0.1,leaves=7",False,0.9964164856727968
+hist_gb,"lr=0.1,leaves=7",True,1.0119424074494265
+hist_gb,"lr=0.1,leaves=15",False,0.9994248009718188
+hist_gb,"lr=0.1,leaves=15",True,1.031590037325855
+hist_gb,"lr=0.1,leaves=31",False,1.028938145508103
+hist_gb,"lr=0.1,leaves=31",True,1.037289866584221
+ensemble,"hgb[lr=0.03,leaves=7] + rf[min_leaf=10]",True,0.9074440439497133
